@@ -1,6 +1,6 @@
 # Interactive Figure Design (plugin)
 
-This folder is the plugin itself: the part Claude and Codex copy when you install it. It holds one skill, `skills/figure-to-interactive/`, plus a manifest for each app.
+This folder is the plugin itself: the part Claude, Codex, and Gemini CLI copy when you install it. It holds one skill, `skills/figure-to-interactive/`, plus a manifest for each app.
 
 The skill helps an AI assistant make clear explanatory figures (workflow diagrams, study designs, system overviews), then faithful interactive versions. It agrees the content of each view with you, draws one static SVG per view, inspects the rendered picture, and waits for your approval before adding any interactivity.
 
@@ -8,8 +8,9 @@ The skill helps an AI assistant make clear explanatory figures (workflow diagram
 
 - Claude Code: `claude plugin install figure-design --marketplace VagishHemmige/figure-design`
 - Codex: `codex plugin marketplace add VagishHemmige/figure-design`, then `codex plugin add figure-design@figure-design`
+- Gemini CLI: from a local clone of the repository, `gemini extensions install ./plugin` (or `gemini extensions link ./plugin` so `git pull` keeps it current, or `gemini skills install ./plugin/skills/figure-to-interactive` for the skill alone)
 
-Other routes (the Claude app, ChatGPT) are on the [Install page](https://vagishhemmige.github.io/figure-design/install.html).
+Other routes (the Claude app, ChatGPT, and the Gemini web/Mac app) are on the [Install page](https://vagishhemmige.github.io/figure-design/install.html).
 
 ## More
 

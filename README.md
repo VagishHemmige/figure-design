@@ -1,6 +1,6 @@
 # Interactive Figure Design
 
-A plugin for Claude, ChatGPT/Codex, and Gemini CLI that helps an AI assistant make clear explanatory figures (workflow diagrams, study designs, system overviews), then faithful interactive versions of them.
+A plugin for Claude, ChatGPT/Codex, and Gemini that helps an AI assistant make clear explanatory figures (workflow diagrams, study designs, system overviews), then faithful interactive versions of them.
 
 Instead of drawing first and asking later, the assistant agrees the content of each view with you, draws one static SVG per view, inspects the rendered picture, and waits for your approval before adding any interactivity. The default look is an information-rich illustrated style: numbered pastel phases, strong headings, meaningful small illustrations and clearly labelled arrows.
 
@@ -16,7 +16,8 @@ This repository is its own plugin marketplace.
 - **Codex:** `codex plugin marketplace add VagishHemmige/figure-design`, then `codex plugin add figure-design@figure-design`
 - **Claude app** (web, desktop, Cowork): Settings → Customize → Plugins → Add → Add marketplace → `VagishHemmige/figure-design`
 - **ChatGPT:** ask Plugin Creator to create a plugin from this repository
-- **Gemini CLI** *(untested)*: clone this repository and run `gemini extensions install ./plugin` (or install just the skill with `gemini skills install https://github.com/VagishHemmige/figure-design.git --path plugin/skills/figure-to-interactive`)
+- **Gemini (web and Mac app)** *(not yet tested)*: download or clone this repository, copy `plugin/skills/figure-to-interactive/` (removing `agents/openai.yaml` if the uploader rejects `.yaml` files), and upload the folder or a `.zip` via **Customize → Skills → Create → Upload**
+- **Gemini CLI** *(installation and discovery tested with 0.71.1)*: clone this repository and run `gemini extensions install ./plugin` (or `gemini extensions link ./plugin` so `git pull` keeps it current, or `gemini skills install ./plugin/skills/figure-to-interactive` for the skill alone)
 
 Full steps, and which routes have been tested, are on the [Install page](https://vagishhemmige.github.io/figure-design/install.html).
 
@@ -33,7 +34,7 @@ When the version changes, change it in all four manifests under `plugin/` (`plug
 
 ## Before you rely on it
 
-The plugin guides an assistant; it does not check your facts. Review what a figure says as you would a colleague's draft. Version 0.1.5 is early and has been used only by the maintainer.
+The plugin guides an assistant; it does not check your facts. Review what a figure says as you would a colleague's draft. Version 0.1.7 is early and has been used only by the maintainer.
 
 ## License
 
