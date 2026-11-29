@@ -16,7 +16,7 @@ This repository is its own plugin marketplace.
 - **Codex:** `codex plugin marketplace add VagishHemmige/figure-design`, then `codex plugin add figure-design@figure-design`
 - **Claude app** (web, desktop, Cowork): Settings → Customize → Plugins → Add → Add marketplace → `VagishHemmige/figure-design`
 - **ChatGPT:** ask Plugin Creator to create a plugin from this repository
-- **Gemini (web and Mac app)** *(not yet tested)*: download or clone this repository, copy `plugin/skills/figure-to-interactive/` (removing `agents/openai.yaml` if the uploader rejects `.yaml` files), and upload the folder or a `.zip` via **Customize → Skills → Create → Upload**
+- **Gemini (web and Mac app)** *(not yet tested)*: download or clone this repository and upload `plugin/skills/figure-to-interactive/` (as a folder or `.zip`) via **Customize → Skills → Create → Upload**
 - **Gemini CLI** *(installation and discovery tested with 0.71.1)*: clone this repository and run `gemini extensions install ./plugin` (or `gemini extensions link ./plugin` so `git pull` keeps it current, or `gemini skills install ./plugin/skills/figure-to-interactive` for the skill alone)
 
 Full steps, and which routes have been tested, are on the [Install page](https://vagishhemmige.github.io/figure-design/install.html).

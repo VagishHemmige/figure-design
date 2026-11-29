@@ -2,7 +2,7 @@
 title: "Install"
 ---
 
-*Written for version 0.1.7. Commands checked on 29 November 2026; see [What's been tested](testing.qmd) for exactly how. Menus change; if what you see differs, tell the maintainer through a [GitHub issue](https://github.com/VagishHemmige/figure-design/issues).*
+*Written for version 0.1.7. Claude and Codex commands checked on 10 November 2026; Gemini CLI commands on 29 November 2026; see [What's been tested](testing.qmd) for exactly how. Menus change; if what you see differs, tell the maintainer through a [GitHub issue](https://github.com/VagishHemmige/figure-design/issues).*
 
 Installing the plugin gives the assistant instructions only. It adds no access to your files, accounts or computer; what the assistant can reach is set in the app.
 
@@ -82,17 +82,16 @@ Not yet tried from this repository. The plugin was first built in ChatGPT, and t
 
 ## Gemini (web and Mac app)
 
-The Gemini web app does not install directly from a GitHub URL yet; instead, you upload the skill folder or a `.zip` archive containing `SKILL.md` at its root.
+The Gemini web app does not install directly from a GitHub URL yet; instead, you upload the skill folder as shipped (or a `.zip` archive with `SKILL.md` at its root).
 
 1. Download or clone `VagishHemmige/figure-design` onto your computer.
-2. Copy the `plugin/skills/figure-to-interactive/` folder. If the uploader rejects `.yaml` files, remove `agents/openai.yaml` from your copy (that file is only used by Codex).
-3. On desktop at `gemini.google.com` (or in the Gemini Mac app), open the sidebar and go to **Customize** → **Skills** (click **More** first if **Customize** is hidden).
-4. Click **Create** → **Upload**, and select your `figure-to-interactive` folder (or a `.zip` with `SKILL.md` at its root).
-5. Review the parsed name, description, instructions and reference files, then click **Create**.
+2. On desktop at `gemini.google.com` (or in the Gemini Mac app), open the sidebar and go to **Customize** → **Skills** (click **More** first if **Customize** is hidden).
+3. Click **Create** → **Upload**, and select the `plugin/skills/figure-to-interactive/` folder (or a `.zip` with `SKILL.md` at its root).
+4. Review the parsed name, description, instructions and reference files, then click **Create**.
 
 **Use it:** in a new chat, invoke the skill with `/` or `@` (or ask a figure-design prompt so Gemini activates it automatically).
 
-Not yet tested in the Gemini web app. Source: Google Help, [Transfer skills from other platforms to Gemini Apps](https://support.google.com/gemini/answer/18977944).
+Not yet tested in the Gemini web app. Sources: Google Help, [Create and manage skills for Gemini Apps](https://support.google.com/gemini?p=pn_skills) and [Transfer skills from other platforms to Gemini Apps](https://support.google.com/gemini/answer/18977944).
 
 ## Gemini CLI
 

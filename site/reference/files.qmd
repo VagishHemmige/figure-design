@@ -17,7 +17,7 @@ The plugin is the `plugin/` folder, and it's the only part an install copies. Ev
 | [`references/reference-assets.md`](https://github.com/VagishHemmige/figure-design/blob/main/plugin/skills/figure-to-interactive/references/reference-assets.md) | How to use the reference figure and website ([the house style](style.qmd)). |
 | [`references/design-lessons.md`](https://github.com/VagishHemmige/figure-design/blob/main/plugin/skills/figure-to-interactive/references/design-lessons.md) | Lessons from earlier figures. |
 | `assets/transplantid-explainer.svg` | The reference figure, kept as a private reference (see [the house style](style.qmd)). |
-| `agents/openai.yaml` | Display name and default prompt for Codex. Claude and Gemini CLI ignore it; remove it from a local copy if the Gemini web app uploader rejects `.yaml` files. |
+| `agents/openai.yaml` | Display name and default prompt for Codex. Claude and Gemini ignore it. |
 
 ## How each app installs it
 
