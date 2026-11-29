@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-6f4d992786adc40a866529610d8cdb02.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-3d8ff1b8a8ddd1b55bd8ba3b1a228202.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0d9c7fc4c401ee93a98f8178ecc9e065.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -271,6 +271,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#claude-code" id="toc-claude-code" class="nav-link" data-scroll-target="#claude-code">Claude Code</a></li>
   <li><a href="#codex" id="toc-codex" class="nav-link" data-scroll-target="#codex">Codex</a></li>
   <li><a href="#chatgpt" id="toc-chatgpt" class="nav-link" data-scroll-target="#chatgpt">ChatGPT</a></li>
+  <li><a href="#gemini-web-and-mac-app" id="toc-gemini-web-and-mac-app" class="nav-link" data-scroll-target="#gemini-web-and-mac-app">Gemini (web and Mac app)</a></li>
+  <li><a href="#gemini-cli" id="toc-gemini-cli" class="nav-link" data-scroll-target="#gemini-cli">Gemini CLI</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/VagishHemmige/figure-design/edit/main/site/install.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/VagishHemmige/figure-design/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -296,7 +298,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><em>Written for version 0.1.5. Commands checked on 10 November 2026; see <a href="./testing.html">What’s been tested</a> for exactly how. Menus change; if what you see differs, tell the maintainer through a <a href="https://github.com/VagishHemmige/figure-design/issues">GitHub issue</a>.</em></p>
+<p><em>Written for version 0.1.7. Claude and Codex commands checked on 10 November 2026; Gemini CLI commands on 29 November 2026; see <a href="./testing.html">What’s been tested</a> for exactly how. Menus change; if what you see differs, tell the maintainer through a <a href="https://github.com/VagishHemmige/figure-design/issues">GitHub issue</a>.</em></p>
 <p>Installing the plugin gives the assistant instructions only. It adds no access to your files, accounts or computer; what the assistant can reach is set in the app.</p>
 <p>The repository is its own marketplace (a marketplace is a list of plugins kept in a GitHub repository), so every route below starts from <code>VagishHemmige/figure-design</code>.</p>
 <p>Pick the assistant you use.</p>
@@ -349,6 +351,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <p><strong>Use it:</strong> in a new conversation, type <code>@</code>, start typing “Interactive Figure Design”, and select it under <strong>Plugins</strong>.</p>
 <p>Not yet tried from this repository. The plugin was first built in ChatGPT, and the same route works for <a href="https://vagishhemmige.github.io/r-analysis-workflow/install.html#chatgpt">R Analysis Workflow</a>.</p>
+</section>
+<section id="gemini-web-and-mac-app" class="level2">
+<h2 class="anchored" data-anchor-id="gemini-web-and-mac-app">Gemini (web and Mac app)</h2>
+<p>The Gemini web app does not install directly from a GitHub URL yet; instead, you upload the skill folder as shipped (or a <code>.zip</code> archive with <code>SKILL.md</code> at its root).</p>
+<ol type="1">
+<li>Download or clone <code>VagishHemmige/figure-design</code> onto your computer.</li>
+<li>On desktop at <code>gemini.google.com</code> (or in the Gemini Mac app), open the sidebar and go to <strong>Customize</strong> → <strong>Skills</strong> (click <strong>More</strong> first if <strong>Customize</strong> is hidden).</li>
+<li>Click <strong>Create</strong> → <strong>Upload</strong>, and select the <code>plugin/skills/figure-to-interactive/</code> folder (or a <code>.zip</code> with <code>SKILL.md</code> at its root).</li>
+<li>Review the parsed name, description, instructions and reference files, then click <strong>Create</strong>.</li>
+</ol>
+<p><strong>Use it:</strong> in a new chat, invoke the skill with <code>/</code> or <code>@</code> (or ask a figure-design prompt so Gemini activates it automatically).</p>
+<p>Not yet tested in the Gemini web app. Sources: Google Help, <a href="https://support.google.com/gemini?p=pn_skills">Create and manage skills for Gemini Apps</a> and <a href="https://support.google.com/gemini/answer/18977944">Transfer skills from other platforms to Gemini Apps</a>.</p>
+</section>
+<section id="gemini-cli" class="level2">
+<h2 class="anchored" data-anchor-id="gemini-cli">Gemini CLI</h2>
+<p>Clone the repository, then install the <code>plugin/</code> folder as a Gemini CLI extension:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/VagishHemmige/figure-design.git</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> figure-design</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gemini</span> extensions install ./plugin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>install</code> copies <code>plugin/</code>, so you need to reinstall after a <code>git pull</code>. To keep the install linked to your local clone instead:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gemini</span> extensions link ./plugin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Or, to install only the skill without the extension wrapper:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gemini</span> skills install ./plugin/skills/figure-to-interactive</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To check, run <code>gemini skills list</code> from another folder: you should see <code>figure-to-interactive [Enabled]</code>. Installation and discovery were tested with Gemini CLI 0.71.1; an authenticated figure-generation session has not yet been tested.</p>
+<p>Source: Gemini CLI docs, <a href="https://geminicli.com/docs/extensions/reference/#agent-skills">Extension reference</a>.</p>
 
 
 </section>
