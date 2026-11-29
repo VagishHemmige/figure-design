@@ -2,7 +2,7 @@
 title: "Install"
 ---
 
-*Written for version 0.1.5. Commands checked on 10 November 2026; see [What's been tested](testing.qmd) for exactly how. Menus change; if what you see differs, tell the maintainer through a [GitHub issue](https://github.com/VagishHemmige/figure-design/issues).*
+*Written for version 0.1.7. Claude and Codex commands checked on 10 November 2026; Gemini CLI commands on 29 November 2026; see [What's been tested](testing.qmd) for exactly how. Menus change; if what you see differs, tell the maintainer through a [GitHub issue](https://github.com/VagishHemmige/figure-design/issues).*
 
 Installing the plugin gives the assistant instructions only. It adds no access to your files, accounts or computer; what the assistant can reach is set in the app.
 
@@ -79,3 +79,42 @@ In ChatGPT you make the plugin with OpenAI's **Plugin Creator**, pointing it at 
 **Use it:** in a new conversation, type `@`, start typing "Interactive Figure Design", and select it under **Plugins**.
 
 Not yet tried from this repository. The plugin was first built in ChatGPT, and the same route works for [R Analysis Workflow](https://vagishhemmige.github.io/r-analysis-workflow/install.html#chatgpt).
+
+## Gemini (web and Mac app)
+
+The Gemini web app does not install directly from a GitHub URL yet; instead, you upload the skill folder as shipped (or a `.zip` archive with `SKILL.md` at its root).
+
+1. Download or clone `VagishHemmige/figure-design` onto your computer.
+2. On desktop at `gemini.google.com` (or in the Gemini Mac app), open the sidebar and go to **Customize** → **Skills** (click **More** first if **Customize** is hidden).
+3. Click **Create** → **Upload**, and select the `plugin/skills/figure-to-interactive/` folder (or a `.zip` with `SKILL.md` at its root).
+4. Review the parsed name, description, instructions and reference files, then click **Create**.
+
+**Use it:** in a new chat, invoke the skill with `/` or `@` (or ask a figure-design prompt so Gemini activates it automatically).
+
+Not yet tested in the Gemini web app. Sources: Google Help, [Create and manage skills for Gemini Apps](https://support.google.com/gemini?p=pn_skills) and [Transfer skills from other platforms to Gemini Apps](https://support.google.com/gemini/answer/18977944).
+
+## Gemini CLI
+
+Clone the repository, then install the `plugin/` folder as a Gemini CLI extension:
+
+```bash
+git clone https://github.com/VagishHemmige/figure-design.git
+cd figure-design
+gemini extensions install ./plugin
+```
+
+`install` copies `plugin/`, so you need to reinstall after a `git pull`. To keep the install linked to your local clone instead:
+
+```bash
+gemini extensions link ./plugin
+```
+
+Or, to install only the skill without the extension wrapper:
+
+```bash
+gemini skills install ./plugin/skills/figure-to-interactive
+```
+
+To check, run `gemini skills list` from another folder: you should see `figure-to-interactive [Enabled]`. Installation and discovery were tested with Gemini CLI 0.71.1; an authenticated figure-generation session has not yet been tested.
+
+Source: Gemini CLI docs, [Extension reference](https://geminicli.com/docs/extensions/reference/#agent-skills).

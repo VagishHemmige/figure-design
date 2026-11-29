@@ -4,7 +4,7 @@ The plugin lives in plugin/; the marketplace files at the repository root
 point at it, so installs copy only that folder.
 
 Fails (exit 1) when:
-  - the three plugin.json files differ in name or version, or
+  - the four plugin manifests differ in name or version, or
   - the two marketplace files don't list a plugin by that name, or
   - a marketplace entry's source folder isn't plugin/, or
   - plugin/LICENSE differs from the root LICENSE, or
@@ -23,7 +23,12 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PLUGIN_DIR = ROOT / "plugin"
-MANIFESTS = ["plugin/plugin.json", "plugin/.codex-plugin/plugin.json", "plugin/.claude-plugin/plugin.json"]
+MANIFESTS = [
+    "plugin/plugin.json",
+    "plugin/.codex-plugin/plugin.json",
+    "plugin/.claude-plugin/plugin.json",
+    "plugin/gemini-extension.json",
+]
 MARKETPLACES = [".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"]
 WRITTEN_FOR = re.compile(r"Written for version (\d+(?:\.\d+)*)")
 
@@ -41,7 +46,7 @@ def main():
         found[rel] = (manifest.get("name"), manifest.get("version"))
     if len(set(found.values())) != 1:
         listing = ", ".join(f"{rel} = {name} {version}" for rel, (name, version) in found.items())
-        errors.append(f"plugin.json files disagree: {listing}")
+        errors.append(f"plugin manifests disagree: {listing}")
     name, version = found[MANIFESTS[0]]
 
     for rel in MARKETPLACES:
@@ -78,7 +83,7 @@ def main():
     for line in errors:
         print(f"::error::{line}")
     if not errors:
-        print(f"OK: {name} {version} in all three plugin.json files and both marketplace files.")
+        print(f"OK: {name} {version} in all four plugin manifests and both marketplace files.")
     return 1 if errors else 0
 
 
